@@ -10,18 +10,14 @@ import { Textarea } from "@/components/ui/textarea"
 import { Phone, Mail, MapPin, Send } from "lucide-react"
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  })
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" })
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle")
+  const [statusMessage, setStatusMessage] = useState("")
   const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     if (!sectionRef.current) return
-
     const contactCards = sectionRef.current.querySelectorAll(".contact-card")
-
     contactCards.forEach((card, index) => {
       gsap.fromTo(
         card,
@@ -49,13 +45,15 @@ export default function Contact() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
-    // Check required fields
     if (!formData.name || !formData.email || !formData.message) {
-      alert("Please fill in all fields before submitting.")
+      setStatus("error")
+      setStatusMessage("Please fill in all fields before submitting.")
       return
     }
 
-    // Send email via EmailJS
+    setStatus("sending")
+    setStatusMessage("Sending...")
+
     emailjs
       .send(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
@@ -64,12 +62,14 @@ export default function Contact() {
         process.env.NEXT_PUBLIC_EMAILJS_USER_ID!
       )
       .then(() => {
-        alert("✅ Message sent successfully!")
+        setStatus("success")
+        setStatusMessage("✅ Message sent successfully!")
         setFormData({ name: "", email: "", message: "" })
       })
       .catch((err) => {
         console.error(err)
-        alert("❌ Failed to send message.")
+        setStatus("error")
+        setStatusMessage("❌ Failed to send message.")
       })
   }
 
@@ -132,7 +132,7 @@ export default function Contact() {
               <CardTitle className="text-2xl font-semibold text-foreground">Send a Message</CardTitle>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <Input
                   type="text"
                   name="name"
@@ -160,12 +160,29 @@ export default function Contact() {
                   rows={5}
                   className="bg-background/50 border-border/50 focus:border-purple-400/50 resize-none"
                 />
+
+                {/* Inline status message */}
+                {statusMessage && (
+                  <p
+                    className={`text-sm ${
+                      status === "success"
+                        ? "text-green-500"
+                        : status === "error"
+                        ? "text-red-500"
+                        : "text-foreground/70"
+                    }`}
+                  >
+                    {statusMessage}
+                  </p>
+                )}
+
                 <Button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white transform hover:scale-105 transition-all duration-200"
+                  disabled={status === "sending"}
+                  className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Send className="w-4 h-4 mr-2" />
-                  Send Message
+                  {status === "sending" ? "Sending..." : "Send Message"}
                 </Button>
               </form>
             </CardContent>
