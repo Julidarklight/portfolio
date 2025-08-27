@@ -1,9 +1,8 @@
 "use client"
 
-import type React from "react"
-
 import { useState, useRef, useEffect } from "react"
 import { gsap } from "gsap"
+import emailjs from "emailjs-com"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -17,7 +16,6 @@ export default function Contact() {
     message: "",
   })
   const sectionRef = useRef<HTMLElement>(null)
-  const formRef = useRef<HTMLFormElement>(null)
 
   useEffect(() => {
     if (!sectionRef.current) return
@@ -39,45 +37,46 @@ export default function Contact() {
             start: "top 85%",
             toggleActions: "play none none reverse",
           },
-        },
+        }
       )
     })
   }, [])
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Handle form submission here
-    console.log("Form submitted:", formData)
-    // Reset form
-    setFormData({ name: "", email: "", message: "" })
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value })
   }
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    })
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+
+    // Check required fields
+    if (!formData.name || !formData.email || !formData.message) {
+      alert("Please fill in all fields before submitting.")
+      return
+    }
+
+    // Send email via EmailJS
+    emailjs
+      .send(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+        formData,
+        process.env.NEXT_PUBLIC_EMAILJS_USER_ID!
+      )
+      .then(() => {
+        alert("✅ Message sent successfully!")
+        setFormData({ name: "", email: "", message: "" })
+      })
+      .catch((err) => {
+        console.error(err)
+        alert("❌ Failed to send message.")
+      })
   }
 
   const contactInfo = [
-    {
-      icon: Phone,
-      title: "Phone",
-      value: "+261 34 49 99 390",
-      href: "tel:+261344999390",
-    },
-    {
-      icon: Mail,
-      title: "Email",
-      value: "juliard.gaston@email.com",
-      href: "mailto:juliard.gaston@email.com",
-    },
-    {
-      icon: MapPin,
-      title: "Location",
-      value: "Madagascar",
-      href: "#",
-    },
+    { icon: Phone, title: "Phone", value: "+261 34 49 99 390", href: "tel:+261344999390" },
+    { icon: Mail, title: "Email", value: "juliard.gaston@email.com", href: "mailto:juliard.gaston@email.com" },
+    { icon: MapPin, title: "Location", value: "Madagascar", href: "#" },
   ]
 
   return (
@@ -133,40 +132,34 @@ export default function Contact() {
               <CardTitle className="text-2xl font-semibold text-foreground">Send a Message</CardTitle>
             </CardHeader>
             <CardContent>
-              <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <Input
-                    type="text"
-                    name="name"
-                    placeholder="Your Name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="bg-background/50 border-border/50 focus:border-purple-400/50"
-                  />
-                </div>
-                <div>
-                  <Input
-                    type="email"
-                    name="email"
-                    placeholder="Your Email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="bg-background/50 border-border/50 focus:border-purple-400/50"
-                  />
-                </div>
-                <div>
-                  <Textarea
-                    name="message"
-                    placeholder="Your Message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={5}
-                    className="bg-background/50 border-border/50 focus:border-purple-400/50 resize-none"
-                  />
-                </div>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <Input
+                  type="text"
+                  name="name"
+                  placeholder="Your Name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  className="bg-background/50 border-border/50 focus:border-purple-400/50"
+                />
+                <Input
+                  type="email"
+                  name="email"
+                  placeholder="Your Email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  className="bg-background/50 border-border/50 focus:border-purple-400/50"
+                />
+                <Textarea
+                  name="message"
+                  placeholder="Your Message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  rows={5}
+                  className="bg-background/50 border-border/50 focus:border-purple-400/50 resize-none"
+                />
                 <Button
                   type="submit"
                   className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white transform hover:scale-105 transition-all duration-200"
