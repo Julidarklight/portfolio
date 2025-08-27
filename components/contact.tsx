@@ -1,0 +1,189 @@
+"use client"
+
+import type React from "react"
+
+import { useState, useRef, useEffect } from "react"
+import { gsap } from "gsap"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import { Phone, Mail, MapPin, Send } from "lucide-react"
+
+export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  })
+  const sectionRef = useRef<HTMLElement>(null)
+  const formRef = useRef<HTMLFormElement>(null)
+
+  useEffect(() => {
+    if (!sectionRef.current) return
+
+    const contactCards = sectionRef.current.querySelectorAll(".contact-card")
+
+    contactCards.forEach((card, index) => {
+      gsap.fromTo(
+        card,
+        { opacity: 0, x: index % 2 === 0 ? -50 : 50 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.8,
+          delay: index * 0.2,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+          },
+        },
+      )
+    })
+  }, [])
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    // Handle form submission here
+    console.log("Form submitted:", formData)
+    // Reset form
+    setFormData({ name: "", email: "", message: "" })
+  }
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    })
+  }
+
+  const contactInfo = [
+    {
+      icon: Phone,
+      title: "Phone",
+      value: "+261 34 49 99 390",
+      href: "tel:+261344999390",
+    },
+    {
+      icon: Mail,
+      title: "Email",
+      value: "juliard.gaston@email.com",
+      href: "mailto:juliard.gaston@email.com",
+    },
+    {
+      icon: MapPin,
+      title: "Location",
+      value: "Madagascar",
+      href: "#",
+    },
+  ]
+
+  return (
+    <section id="contact" ref={sectionRef} className="py-20 bg-background/30">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+            Get In Touch
+          </h2>
+          <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
+            Ready to bring your ideas to life? Let's discuss your next project and create something amazing together.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          {/* Contact Information */}
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl font-semibold mb-6 text-foreground">Let's Connect</h3>
+              <p className="text-foreground/70 mb-8 leading-relaxed">
+                Whether you need a full-stack web application, advanced Excel analytics, or creative digital solutions,
+                I'm here to help turn your vision into reality.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              {contactInfo.map((info, index) => (
+                <Card
+                  key={index}
+                  className="contact-card bg-background/50 backdrop-blur-sm border-border/50 hover:border-purple-400/50 transition-all duration-300"
+                >
+                  <CardContent className="p-6">
+                    <div className="flex items-center space-x-4">
+                      <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+                        <info.icon className="w-6 h-6 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-foreground">{info.title}</h4>
+                        <a href={info.href} className="text-foreground/70 hover:text-purple-400 transition-colors">
+                          {info.value}
+                        </a>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <Card className="contact-card bg-background/50 backdrop-blur-sm border-border/50">
+            <CardHeader>
+              <CardTitle className="text-2xl font-semibold text-foreground">Send a Message</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <Input
+                    type="text"
+                    name="name"
+                    placeholder="Your Name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    className="bg-background/50 border-border/50 focus:border-purple-400/50"
+                  />
+                </div>
+                <div>
+                  <Input
+                    type="email"
+                    name="email"
+                    placeholder="Your Email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    className="bg-background/50 border-border/50 focus:border-purple-400/50"
+                  />
+                </div>
+                <div>
+                  <Textarea
+                    name="message"
+                    placeholder="Your Message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
+                    rows={5}
+                    className="bg-background/50 border-border/50 focus:border-purple-400/50 resize-none"
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white transform hover:scale-105 transition-all duration-200"
+                >
+                  <Send className="w-4 h-4 mr-2" />
+                  Send Message
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Footer */}
+        <div className="mt-20 pt-8 border-t border-border/30 text-center">
+          <p className="text-foreground/60">© 2024 Juliard Gaston. Built with Next.js, Three.js, and lots of ☕</p>
+        </div>
+      </div>
+    </section>
+  )
+}
