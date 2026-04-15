@@ -75,7 +75,7 @@ export default function Contact() {
 
   const contactInfo = [
     { icon: Phone, title: "Phone", value: "+261 34 49 99 390", href: "tel:+261344999390" },
-    { icon: Mail, title: "Email", value: "juliard.gaston@email.com", href: "mailto:juliard.gaston@email.com" },
+    { icon: Mail, title: "Email", value: "fredeirgaston@gmail.com", href: "mailto:fredeirgaston@gmail.com" },
     { icon: MapPin, title: "Location", value: "Madagascar", href: "#" },
   ]
 
