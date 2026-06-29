@@ -53,7 +53,7 @@ export default function About() {
       icon: Palette,
       title: "Digital Art",
       description: "Creative expression through digital drawing and design, bringing visual concepts to life.",
-      gradient: "from-purple-500 to-pink-500",
+      gradient: "from-blue-500 to-blue-500",
     },
     {
       icon: Gamepad2,
@@ -67,7 +67,7 @@ export default function About() {
     <section id="about" ref={sectionRef} className="py-20 relative">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-blue-400 bg-clip-text text-transparent">
             About Me
           </h2>
           <p className="text-lg text-foreground/70 max-w-3xl mx-auto leading-relaxed">
@@ -81,7 +81,7 @@ export default function About() {
           {interests.map((interest, index) => (
             <Card
               key={index}
-              className="interest-card group hover:scale-105 transition-all duration-300 bg-background/50 backdrop-blur-sm border-border/50 hover:border-purple-400/50"
+              className="interest-card group hover:scale-105 transition-all duration-300 bg-background/50 backdrop-blur-sm border-border/50 hover:border-blue-400/50"
             >
               <CardContent className="p-6 text-center">
                 <div
@@ -89,7 +89,7 @@ export default function About() {
                 >
                   <interest.icon className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-xl font-semibold mb-3 text-foreground group-hover:text-purple-400 transition-colors">
+                <h3 className="text-xl font-semibold mb-3 text-foreground group-hover:text-blue-400 transition-colors">
                   {interest.title}
                 </h3>
                 <p className="text-foreground/70 text-sm leading-relaxed">{interest.description}</p>

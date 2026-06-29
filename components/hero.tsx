@@ -48,13 +48,13 @@ export default function Hero() {
 
   return (
     <section id="home" ref={heroRef} className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-transparent to-pink-900/20" />
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-900/50 via-cyan-800/20 to-blue-900/50" />
 
       <div className="container mx-auto px-6 text-center relative z-10">
         <div className="max-w-4xl mx-auto">
           <h1
             ref={titleRef}
-            className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent leading-tight"
+            className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-blue-900 via-blue-300 to-cyan-900 bg-clip-text text-transparent leading-tight"
           >
             Juliard Gaston
           </h1>
@@ -74,14 +74,14 @@ export default function Hero() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button
                 size="lg"
-                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-3 rounded-full transform hover:scale-105 transition-all duration-200"
+                className="bg-gradient-to-r from-blue-600 to-blue-600 hover:from-blue-700 hover:to-blue-700 text-white px-8 py-3 rounded-full transform hover:scale-105 transition-all duration-200"
               >
                 <a href="#projects">View My Work</a>
               </Button>
               <Button
                 variant="outline"
                 size="lg"
-                className="border-2 border-purple-400/50 hover:border-purple-400 px-8 py-3 rounded-full transform hover:scale-105 transition-all duration-200 bg-transparent"
+                className="border-2 border-blue-400/50 hover:border-blue-400 px-8 py-3 rounded-full transform hover:scale-105 transition-all duration-200 bg-transparent"
               >
                 <a href="#contact">Get In Touch</a>
               </Button>
@@ -94,9 +94,9 @@ export default function Hero() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded-full bg-background/10 backdrop-blur-sm border border-border/30 hover:border-purple-400/50 transition-all duration-200 hover:scale-110 group"
+                  className="p-3 rounded-full bg-background/10 backdrop-blur-sm border border-border/30 hover:border-blue-400/50 transition-all duration-200 hover:scale-110 group"
                 >
-                  <social.icon className="w-6 h-6 text-foreground/70 group-hover:text-purple-400 transition-colors" />
+                  <social.icon className="w-6 h-6 text-foreground/70 group-hover:text-blue-400 transition-colors" />
                 </a>
               ))}
             </div>

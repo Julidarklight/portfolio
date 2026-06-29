@@ -76,7 +76,7 @@ export default function Skills() {
     <section id="skills" ref={sectionRef} className="py-20 bg-background/30">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-blue-400 bg-clip-text text-transparent">
             Skills & Expertise
           </h2>
           <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
@@ -88,7 +88,7 @@ export default function Skills() {
           {skillCategories.map((category, categoryIndex) => (
             <Card
               key={categoryIndex}
-              className="bg-background/50 backdrop-blur-sm border-border/50 hover:border-purple-400/30 transition-all duration-300"
+              className="bg-background/50 backdrop-blur-sm border-border/50 hover:border-blue-400/30 transition-all duration-300"
             >
               <CardHeader>
                 <CardTitle className="text-xl font-semibold text-center text-foreground">{category.title}</CardTitle>
@@ -102,7 +102,7 @@ export default function Skills() {
                     </div>
                     <div className="w-full bg-background/50 rounded-full h-2 overflow-hidden">
                       <div
-                        className="skill-progress h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full transition-all duration-300"
+                        className="skill-progress h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full transition-all duration-300"
                         data-percentage={skill.level}
                       />
                     </div>
